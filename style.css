@@ -1,0 +1,403 @@
+/* 
+  COMMANDER-AI: Tactical Training UI
+  Design System & Component Library
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Roboto+Mono:wght@400;700&display=swap');
+
+:root {
+    /* Colors */
+    --clr-bg: #0a0b0e;
+    --clr-surface: rgba(18, 20, 24, 0.85);
+    --clr-surface-light: rgba(30, 34, 40, 0.9);
+    --clr-primary: #ff4c00; /* Hazard Orange */
+    --clr-secondary: #00ffcc; /* Tactical Teal */
+    --clr-accent: #ff0055; /* Alert Red */
+    --clr-text: #e0e6ed;
+    --clr-text-dim: #8b96a5;
+    
+    /* Glows */
+    --glow-primary: 0 0 15px rgba(255, 76, 0, 0.4);
+    --glow-secondary: 0 0 15px rgba(0, 255, 204, 0.4);
+    
+    /* Layout */
+    --container-max: 1200px;
+    --nav-height: 80px;
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Locked State */
+.content-locked {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.3;
+    transition: var(--transition-base);
+}
+
+.mission-control-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    text-align: center;
+}
+
+.start-btn {
+    background: var(--clr-primary);
+    color: white;
+    padding: 1.5rem 3rem;
+    font-size: 1.2rem;
+    font-family: inherit;
+    font-weight: 900;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: var(--glow-primary);
+    transition: var(--transition-fast);
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    background: #ff6a2a;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(10px);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--clr-surface-light);
+    border: 1px solid var(--clr-primary);
+    padding: 3rem;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: var(--glow-primary);
+}
+
+.modal-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--clr-primary);
+}
+
+.modal-stat {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.modal-stat span {
+    color: var(--clr-secondary);
+    font-family: 'Roboto Mono', monospace;
+}
+
+/* Action Buttons */
+.complete-mission-btn {
+    background: var(--clr-accent);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 1rem;
+    transition: var(--transition-fast);
+}
+
+.complete-mission-btn:hover {
+    background: #ff3377;
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Background Overlay */
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('tactical_bg.png') no-repeat center center/cover;
+    opacity: 0.2;
+    z-index: -2;
+    filter: grayscale(1);
+}
+
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 255, 204, 0.02) 50%,
+        rgba(0, 255, 204, 0.02)
+    );
+    background-size: 100% 4px;
+    z-index: -1;
+    pointer-events: none;
+    animation: scan 10s linear infinite;
+}
+
+@keyframes scan {
+    from { background-position: 0 0; }
+    to { background-position: 0 100%; }
+}
+
+/* Typography */
+h1, h2, h3, .mono {
+    font-family: 'Roboto Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--clr-primary), var(--clr-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Layout Blocks */
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+header {
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(10, 11, 14, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-badge {
+    background: var(--clr-primary);
+    color: white;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+}
+
+/* Hero Section */
+.hero {
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.mission-status {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--clr-secondary);
+    color: var(--clr-secondary);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+    box-shadow: var(--glow-secondary);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* Workout Grid */
+.workout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.exercise-card {
+    background: var(--clr-surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-base);
+}
+
+.exercise-card:hover {
+    border-color: var(--clr-primary);
+    transform: translateY(-5px);
+    box-shadow: var(--glow-primary);
+}
+
+.exercise-number {
+    font-size: 0.75rem;
+    color: var(--clr-text-dim);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.exercise-card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.exercise-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--clr-text-dim);
+}
+
+.exercise-meta strong {
+    color: var(--clr-primary);
+}
+
+/* Exercise Button States */
+.complete-btn.btn-start {
+    border-color: var(--clr-primary);
+    color: var(--clr-primary);
+}
+
+.complete-btn.btn-start:hover {
+    background: var(--clr-primary);
+    color: white;
+    box-shadow: var(--glow-primary);
+}
+
+.complete-btn.btn-finish {
+    border-color: #00e5ff;
+    color: #00e5ff;
+}
+
+.complete-btn.btn-finish:hover {
+    background: #00e5ff;
+    color: var(--clr-bg);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
+
+.complete-btn.btn-secured {
+    background: rgba(0, 255, 204, 0.1);
+    border-color: var(--clr-secondary);
+    color: var(--clr-secondary);
+    cursor: default;
+    pointer-events: none;
+}
+
+.complete-btn {
+    margin-top: 2rem;
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--clr-secondary);
+    background: transparent;
+    color: var(--clr-secondary);
+    text-transform: uppercase;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.complete-btn:hover {
+    background: var(--clr-secondary);
+    color: var(--clr-bg);
+}
+
+/* Tactical HUD Dashboard */
+.hud-dashboard {
+    background: var(--clr-surface-light);
+    border: 1px solid var(--clr-primary);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 4rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 2rem;
+    text-align: center;
+}
+
+.stat-box .value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--clr-primary);
+    margin-bottom: 0.5rem;
+}
+
+.stat-box .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--clr-text-dim);
+}
+
+/* Footer */
+footer {
+    padding: 4rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    color: var(--clr-text-dim);
+    font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .workout-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hud-dashboard {
+        flex-direction: column;
+    }
+}

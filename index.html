@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMMANDER-AI | Tactical Training Protocol</title>
+    <meta name="description"
+        content="Elite Military Calisthenics Workout powered by COMMANDER-AI. Functional strength, operational resilience, and mission-ready fitness.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-overlay"></div>
+    <div class="scanline"></div>
+
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+            <div class="logo">
+                COMMANDER<span class="gradient-text">AI</span>
+                <span class="logo-badge">V1.0</span>
+            </div>
+            <nav style="font-size: 0.8rem; color: var(--clr-text-dim);">
+                <span class="mono">OP: ALPHA-1</span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Mission Briefing -->
+        <section class="hero">
+            <div class="mission-status">TACTICAL PROTOCOL ACTIVATED</div>
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">MISSION: <span class="gradient-text">CALYS-TX</span>
+            </h1>
+            <p style="max-width: 600px; margin: 0 auto 2rem; color: var(--clr-text-dim);">
+                Welcome to the operational zone. This bodyweight circuit is designed for elite functional strength,
+                mental toughness, and mission-ready mobility. Execute each movement with precision.
+            </p>
+        </section>
+
+        <!-- Tactical Dashboard -->
+        <section class="hud-dashboard">
+            <div class="stat-box">
+                <span class="value" id="timer">00:00</span>
+                <span class="label">Mission Time</span>
+            </div>
+            <div class="stat-box">
+                <span class="value" id="completed-count">0/10</span>
+                <span class="label">Objectives Secured</span>
+            </div>
+            <div class="stat-box">
+                <span class="value" id="intensity">LOW</span>
+                <span class="label">Heart Rate Zone</span>
+            </div>
+            <div class="stat-box">
+                <button class="complete-mission-btn" onclick="completeMission()">Complete Mission</button>
+            </div>
+        </section>
+
+        <!-- Operational Area: Exercises -->
+        <h2 style="margin-bottom: 2rem;">Phase I: Dynamic Activation</h2>
+        <div class="workout-grid" id="phase-1-grid"></div>
+
+        <h2 style="margin-bottom: 2rem;">Phase II: Combat Strength</h2>
+        <div class="workout-grid" id="phase-2-grid"></div>
+
+        <h2 style="margin-bottom: 2rem;">Phase III: Operational Resilience</h2>
+        <div class="workout-grid" id="phase-3-grid"></div>
+    </main>
+
+    <div id="results-modal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">MISSION COMPLETE</h2>
+            <div class="modal-stat">TOTAL TIME: <span id="final-time">00:00</span></div>
+            <div class="modal-stat">OBJECTIVES: <span id="final-count">0/10</span></div>
+            <div class="modal-stat">EFFICIENCY: <span id="final-efficiency">0%</span></div>
+            <p id="mission-feedback" style="margin-bottom: 2rem; color: var(--clr-text-dim);"></p>
+            <button class="start-btn" onclick="resetMission()">New Mission</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="mono">&copy; 2026 GABI AI SERVICES</p>
+            <p style="margin-top: 1rem; opacity: 0.5;">System Status: NOMINAL | Latency: 12ms</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
